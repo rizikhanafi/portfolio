@@ -1,0 +1,57 @@
+---
+import { getEmDashEntry, getEmDashCollection, decodeSlug } from 'emdash';
+import { Image, PortableText } from 'emdash/ui';
+import Base from '../../layouts/Base.astro';
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite('/404');
+
+const { entry: post, cacheHint } = await getEmDashEntry('posts', slug);
+if (!post) return Astro.rewrite('/404');
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const { entries: allPosts } = await getEmDashCollection('posts', {
+	limit: 100,
+	orderBy: { published_at: 'desc' },
+});
+const index = allPosts.findIndex((item) => item.id === post.id);
+const previous = index > 0 ? allPosts[index - 1] : null;
+const next = index >= 0 && index < allPosts.length - 1 ? allPosts[index + 1] : null;
+const categories = post.data.terms?.category ?? [];
+const date = post.data.publishedAt
+	? new Date(post.data.publishedAt).toLocaleDateString('en-US', {
+			year: 'numeric',
+			month: 'long',
+			day: 'numeric',
+		})
+	: null;
+---
+
+<Base title={post.data.title}>
+	<main class="wp-block-group mp-single">
+		<div class="wp-block-group mp-single__inner">
+			<p class="mp-single__back"><a href="/posts">← Journal</a></p>
+			{categories.length > 0 && (
+				<div class="mp-single__type">
+					{categories.map((term, i) => (
+						<Fragment><a href={`/category/${term.slug}`}>{term.label}</a>{i < categories.length - 1 ? ', ' : ''}</Fragment>
+					))}
+				</div>
+			)}
+			<h1 class="wp-block-heading mp-single__title" {...post.edit.title}>{post.data.title}</h1>
+			{date && <p class="mp-single__date">{date}</p>}
+			{post.data.featured_image && (
+				<figure class="wp-block-image size-full mp-single__media" {...post.edit.featured_image}>
+					<Image image={post.data.featured_image} alt={post.data.featured_image.alt ?? post.data.title} />
+				</figure>
+			)}
+			<div class="wp-block-group mp-single__body">
+				<PortableText value={post.data.content} />
+			</div>
+			<div class="wp-block-group mp-single__nav">
+				{previous && <a class="mp-single__nav-button" href={`/posts/${previous.id}`} rel="prev">← Previous</a>}
+				{next && <a class="mp-single__nav-button" href={`/posts/${next.id}`} rel="next">Next →</a>}
+			</div>
+		</div>
+	</main>
+</Base>

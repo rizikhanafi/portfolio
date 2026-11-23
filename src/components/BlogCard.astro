@@ -1,0 +1,44 @@
+---
+import { Image } from 'emdash/ui';
+
+interface Term {
+	slug: string;
+	label: string;
+}
+
+interface Props {
+	post: any;
+	categories?: Term[];
+}
+
+const { post, categories = [] } = Astro.props;
+const href = `/posts/${post.id}`;
+const date = post.data.publishedAt
+	? new Date(post.data.publishedAt).toLocaleDateString('en-US', {
+			year: 'numeric',
+			month: 'long',
+			day: 'numeric',
+		})
+	: null;
+---
+
+<article class="wp-block-group mp-blog-card js-blog-card">
+	<a href={href} aria-label={`Read ${post.data.title}`}>
+		<figure class="wp-block-image size-full mp-blog-card__media" {...post.edit.featured_image}>
+			{post.data.featured_image && (
+				<Image image={post.data.featured_image} alt={post.data.featured_image.alt ?? post.data.title} />
+			)}
+		</figure>
+	</a>
+	<div class="wp-block-group mp-blog-card__content">
+		{date && <p class="mp-blog-card__date">{date}</p>}
+		{categories.length > 0 && (
+			<p class="mp-blog-card__type">{categories.map((term) => term.label).join(', ')}</p>
+		)}
+		<h2 class="wp-block-heading mp-blog-card__title" {...post.edit.title}>
+			<a href={href}>{post.data.title}</a>
+		</h2>
+		{post.data.excerpt && <p class="mp-blog-card__excerpt" {...post.edit.excerpt}>{post.data.excerpt}</p>}
+		<a class="mp-blog-card__more" href={href}>Read more</a>
+	</div>
+</article>

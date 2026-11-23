@@ -1,0 +1,37 @@
+---
+import { getEmDashEntry } from 'emdash';
+import { PortableText } from 'emdash/ui';
+import Base from '../layouts/Base.astro';
+
+const { entry: about } = await getEmDashEntry('pages', 'about');
+---
+
+<Base title={about?.data.title ?? 'About Us'}>
+	<main class="wp-block-group mp-about">
+		<section class="wp-block-group mp-about-hero">
+			<figure class="wp-block-image size-full mp-about-hero__image">
+				<img src="/assets/images/portfolio-06.jpg" alt="" />
+			</figure>
+			<div class="wp-block-group mp-about-hero__content">
+				<p class="has-text-align-center mp-about-hero__eyebrow">Studio</p>
+				<h1 class="wp-block-heading has-text-align-center mp-about-hero__title">
+					{about?.data.title ?? 'About Us'}
+				</h1>
+			</div>
+		</section>
+
+		<div class="wp-block-group mp-about__body">
+			{about?.data.content && (
+				<div class="mp-about__content">
+					<PortableText value={about.data.content} />
+				</div>
+			)}
+			<h2 class="wp-block-heading mp-about__heading">Find us</h2>
+			<div class="mp-about__social">
+				<a href="https://www.instagram.com/onlycode__/" target="_blank" rel="noopener noreferrer">Instagram</a>
+				<a href="https://www.threads.net/@onlycode__" target="_blank" rel="noopener noreferrer">Threads</a>
+			</div>
+			<p class="mp-about__closing">If you have something in mind, we would love to hear about it.</p>
+		</div>
+	</main>
+</Base>

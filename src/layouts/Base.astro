@@ -1,0 +1,112 @@
+---
+import {
+	getMenuWithCacheHint,
+	getSiteSettingsWithCacheHint,
+} from 'emdash';
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from 'emdash/ui';
+import { createPublicPageContext } from 'emdash/page';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import siteCss from '../styles/site.css?url';
+import navbarCss from '../styles/navbar.css?url';
+import headerCss from '../styles/header.css?url';
+import portfolioCss from '../styles/portfolio.css?url';
+import portfolioArchiveCss from '../styles/portfolio-archive.css?url';
+import blogCss from '../styles/blog.css?url';
+import pageCss from '../styles/page.css?url';
+import projectSingleCss from '../styles/project-single.css?url';
+import aboutCss from '../styles/about.css?url';
+import contactCss from '../styles/contact.css?url';
+import footerCss from '../styles/footer.css?url';
+import lenisJs from '../scripts/vendor/lenis.min.js?url';
+import gsapJs from '../scripts/vendor/gsap.min.js?url';
+import scrollTriggerJs from '../scripts/vendor/ScrollTrigger.min.js?url';
+import mainJs from '../scripts/main.js?url';
+
+interface Props {
+	title: string;
+	pageTitle?: string | null;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	content?: { collection: string; id: string; slug?: string | null };
+}
+
+const { title, pageTitle, description, image, canonical, content } = Astro.props;
+
+const [settingsResult, menuResult] = await Promise.all([
+	getSiteSettingsWithCacheHint(),
+	getMenuWithCacheHint('primary'),
+]);
+if (Astro.cache?.enabled) {
+	Astro.cache.set(settingsResult.cacheHint);
+	Astro.cache.set(menuResult.cacheHint);
+}
+
+const siteTitle = settingsResult.data?.title ?? 'Portfolio';
+const siteTagline = settingsResult.data?.tagline ?? '';
+const fullTitle =
+	title === siteTitle || title.endsWith(` — ${siteTitle}`)
+		? title
+		: `${title} — ${siteTitle}`;
+const pageDescription = description ?? siteTagline;
+const menu = menuResult.data?.items?.map((item: any) => ({
+	label: item.label,
+	url: item.url,
+	target: item.target,
+}));
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? 'content' : 'custom',
+	pageType: 'website',
+	title: fullTitle,
+	pageTitle: pageTitle ?? title,
+	description: pageDescription,
+	canonical,
+	image,
+	content,
+	siteName: siteTitle,
+});
+
+const styles = [
+	siteCss,
+	navbarCss,
+	headerCss,
+	portfolioCss,
+	portfolioArchiveCss,
+	blogCss,
+	pageCss,
+	projectSingleCss,
+	aboutCss,
+	contactCss,
+	footerCss,
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={pageDescription} />
+		<EmDashHead page={pageCtx} />
+		{styles.map((href) => <link rel="stylesheet" href={href} />)}
+	</head>
+	<body id="top">
+		<EmDashBodyStart page={pageCtx} />
+
+		<Navbar menu={menu} />
+		<slot />
+		<Footer />
+
+		<script is:inline src={lenisJs}></script>
+		<script is:inline src={gsapJs}></script>
+		<script is:inline src={scrollTriggerJs}></script>
+		<script is:inline src={mainJs}></script>
+
+		<EmDashBodyEnd page={pageCtx} />
+	</body>
+</html>

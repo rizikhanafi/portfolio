@@ -1,0 +1,56 @@
+---
+import { Image } from 'emdash/ui';
+
+interface Term {
+	slug: string;
+	label: string;
+}
+
+interface Props {
+	project: any;
+	variant?: 'work' | 'archive';
+}
+
+const { project, variant = 'archive' } = Astro.props;
+const terms: Term[] = project.data.terms?.project_type ?? [];
+const href = `/portfolio/${project.id}`;
+const isWork = variant === 'work';
+---
+
+<div
+	class:list={[
+		'wp-block-group',
+		'wp-block-post',
+		isWork ? 'mp-work-card js-reveal js-project' : 'mp-archive-card js-reveal js-project',
+		...terms.map((term) => `project_type-${term.slug}`),
+	]}
+	data-type={terms[0]?.slug ?? ''}
+>
+	<a href={href} aria-label={`View ${project.data.title}`}>
+		<figure
+			class:list={[
+				'wp-block-image',
+				'size-full',
+				isWork ? 'mp-work-card__media' : 'mp-archive-card__media',
+			]}
+			{...project.edit.featured_image}
+		>
+			{project.data.featured_image && (
+				<Image image={project.data.featured_image} alt={project.data.featured_image.alt ?? project.data.title} />
+			)}
+		</figure>
+	</a>
+	<div class:list={['wp-block-group', isWork ? 'mp-work-card__meta' : 'mp-archive-card__meta']}>
+		<h2
+			class:list={['wp-block-heading', isWork ? 'mp-work-card__title' : 'mp-archive-card__title']}
+			{...project.edit.title}
+		>
+			<a href={href}>{project.data.title}</a>
+		</h2>
+		{terms.length > 0 && (
+			<div class:list={[isWork ? 'mp-work-card__type' : 'mp-archive-card__type']}>
+				{terms.map((term) => term.label).join(', ')}
+			</div>
+		)}
+	</div>
+</div>

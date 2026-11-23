@@ -1,0 +1,29 @@
+---
+import { decodeSlug, getEntriesByTerm, getTerm } from 'emdash';
+import Base from '../../layouts/Base.astro';
+import BlogCard from '../../components/BlogCard.astro';
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite('/404');
+
+const term = await getTerm('category', slug);
+const posts = await getEntriesByTerm('posts', 'category', slug);
+---
+
+<Base title={term?.label ?? 'Category'}>
+	<main class="wp-block-group mp-blog">
+		<div class="wp-block-group mp-blog__inner">
+			<p class="has-muted-color has-text-color mp-blog__eyebrow js-reveal">Category</p>
+			<h1 class="wp-block-heading mp-blog__title js-split-heading">{term?.label ?? slug}</h1>
+			{term?.description && (
+				<p class="has-muted-color has-text-color mp-blog__intro js-reveal">{term.description}</p>
+			)}
+			<div class="wp-block-query mp-blog__query">
+				<div class="wp-block-post-template mp-blog__list">
+					{posts.map((post) => <BlogCard post={post} />)}
+				</div>
+				{posts.length === 0 && <p>No posts in this category.</p>}
+			</div>
+		</div>
+	</main>
+</Base>

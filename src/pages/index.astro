@@ -1,0 +1,65 @@
+---
+import { getEmDashCollection } from 'emdash';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const { entries: projects, cacheHint } = await getEmDashCollection('projects', {
+	limit: 6,
+	orderBy: { published_at: 'desc' },
+});
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+---
+
+<Base title="Portfolio">
+	<main class="wp-block-group mp-main">
+		<Hero />
+
+		<section class="wp-block-group alignfull mp-video-section" aria-label="Studio reel">
+			<figure class="wp-block-video mp-video">
+				<video
+					autoplay
+					loop
+					muted
+					playsinline
+					preload="auto"
+					poster="/assets/video/uhuy-poster.jpg"
+					src="/assets/video/uhuy.mp4"
+				></video>
+			</figure>
+		</section>
+
+		<section class="wp-block-group alignfull mp-statement" aria-label="Studio statement">
+			<div class="wp-block-group mp-statement__inner">
+				<h2 class="wp-block-heading has-text-align-center mp-statement__title js-reveal">
+					We plan, <em>we build</em><br />
+					<span class="mp-statement__title-sub">Branding, interfaces and imagery. Made with intent, built to last.</span>
+				</h2>
+			</div>
+		</section>
+
+		<section class="wp-block-group alignfull mp-work" aria-label="Selected work">
+			<div class="wp-block-group mp-work__inner">
+				<div class="wp-block-query mp-work__query">
+					<div class="wp-block-post-template mp-work__grid">
+						{projects.map((project) => <ProjectCard project={project} variant="work" />)}
+					</div>
+				</div>
+				<p class="has-text-align-center mp-work__more-wrap js-reveal">
+					<a class="mp-work__more js-project-more" href="/portfolio/">
+						<span class="mp-work__more-label">View more</span>
+					</a>
+				</p>
+			</div>
+		</section>
+
+		<section class="wp-block-group alignfull mp-home-about" aria-label="About the studio">
+			<div class="mp-home-about__inner">
+				<a class="mp-home-about__arrow" href="/about" aria-label="Go to About page">
+					<span class="mp-home-about__arrow-label">Tell us your project</span>
+					<span class="mp-home-about__arrow-icon" aria-hidden="true">↗</span>
+				</a>
+			</div>
+		</section>
+	</main>
+</Base>
