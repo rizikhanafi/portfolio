@@ -1,5 +1,6 @@
 import node from "@astrojs/node";
 import vercel from "@astrojs/vercel";
+import { cacheVercel } from "@astrojs/vercel/cache";
 import react from "@astrojs/react";
 import { defineConfig, memoryCache, sessionDrivers } from "astro/config";
 import emdash, { local, s3 } from "emdash/astro";
@@ -41,8 +42,19 @@ export default defineConfig({
 		responsiveStyles: true,
 	},
 	cache: {
-		provider: memoryCache(),
+		provider: onVercel ? cacheVercel() : memoryCache(),
 	},
+	routeRules: onVercel
+		? {
+				"/": { maxAge: 300, swr: 86400, tags: ["posts", "projects"] },
+				"/portfolio": { maxAge: 300, swr: 86400, tags: ["projects"] },
+				"/portfolio/[...slug]": { maxAge: 300, swr: 86400, tags: ["projects"] },
+				"/posts": { maxAge: 300, swr: 86400, tags: ["posts"] },
+				"/posts/[...slug]": { maxAge: 300, swr: 86400, tags: ["posts"] },
+				"/category/[...slug]": { maxAge: 300, swr: 86400, tags: ["posts"] },
+				"/about": { maxAge: 3600, swr: 86400, tags: ["pages"] },
+			}
+		: undefined,
 	integrations: [
 		react(),
 		emdash({
@@ -59,6 +71,7 @@ export default defineConfig({
 						baseUrl: "/_emdash/api/media/file",
 					}),
 			authProviders: useGitHub ? [github()] : [],
+			toolbar: onVercel ? "client" : undefined,
 		}),
 	],
 	devToolbar: { enabled: false },
