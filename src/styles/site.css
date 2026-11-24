@@ -311,6 +311,6 @@ main {
 	font-size: 1.15rem;
 	line-height: 1.7;
 	color: var(--mp-muted);
-	max-width: 720px;
+	max-width: none;
 	margin: 1.5rem 0 2.5rem;
 }
