@@ -1,8 +1,14 @@
 ---
+interface Mark {
+	_type?: string;
+	href?: string;
+	blank?: boolean;
+}
+
 interface Span {
 	text?: string;
 	_type?: string;
-	marks?: string[];
+	marks?: Array<string | Mark>;
 }
 
 interface Block {
@@ -10,8 +16,16 @@ interface Block {
 	style?: string;
 	_key?: string;
 	children?: Span[];
-	asset?: { url?: string };
+	asset?: { url?: string; _ref?: string };
 	alt?: string;
+	caption?: string;
+	title?: string;
+	width?: number;
+	height?: number;
+	displayWidth?: number;
+	displayHeight?: number;
+	alignment?: "left" | "center" | "right" | "wide" | "full";
+	link?: string | { href?: string; blank?: boolean };
 }
 
 interface Props {
@@ -20,26 +34,79 @@ interface Props {
 
 const { value } = Astro.props;
 const blocks: Block[] = Array.isArray(value) ? value : [];
+const alignments = ["left", "center", "right", "wide", "full"];
 
-function text(node: Block): string {
-	return (node.children ?? []).map((child) => child.text ?? "").join("");
+function safeHref(href: string | undefined): string | undefined {
+	return href && /^(https?:\/\/|\/|#|mailto:)/i.test(href) ? href : undefined;
+}
+
+function linkMark(span: Span): Mark | undefined {
+	return (span.marks ?? []).find(
+		(mark): mark is Mark => typeof mark === "object" && mark?._type === "link",
+	);
 }
 ---
 
 <div class="mp-portable">
 	{blocks.map((block) => {
 		if (block._type === "image" && block.asset?.url) {
+			const align = block.alignment && alignments.includes(block.alignment) ? block.alignment : undefined;
+			const maxWidth = typeof block.displayWidth === "number" && block.displayWidth > 0
+				? block.displayWidth
+				: undefined;
+			const imageStyle = maxWidth ? `max-width:${maxWidth}px` : undefined;
+			const rawHref = typeof block.link === "string" ? block.link : block.link?.href;
+			const href = safeHref(rawHref);
+			const blank = Boolean(
+				href && !href.startsWith("#") && typeof block.link === "object" && block.link.blank === true,
+			);
 			return (
-				<figure class="mp-portable__figure">
-					<img src={block.asset.url} alt={block.alt ?? ""} loading="lazy" />
+				<figure class:list={["mp-portable__figure", align && `mp-portable__figure--align-${align}`]}>
+					{href ? (
+						<a href={href} target={blank ? "_blank" : undefined} rel={blank ? "noopener noreferrer" : undefined}>
+							<img src={block.asset.url} alt={block.alt ?? ""} style={imageStyle} loading="lazy" />
+						</a>
+					) : (
+						<img src={block.asset.url} alt={block.alt ?? ""} style={imageStyle} loading="lazy" />
+					)}
+					{block.caption && <figcaption>{block.caption}</figcaption>}
 				</figure>
 			);
 		}
 		if (block._type !== "block") return null;
-		const content = text(block);
-		if (block.style === "h2") return <h2>{content}</h2>;
-		if (block.style === "h3") return <h3>{content}</h3>;
-		if (block.style === "blockquote") return <blockquote>{content}</blockquote>;
-		return <p>{content}</p>;
+		return (
+			<Fragment>
+				{block.style === "h2" ? (
+					<h2>{(block.children ?? []).map((span) => <Fragment>{span.text ?? ""}</Fragment>)}</h2>
+				) : block.style === "h3" ? (
+					<h3>{(block.children ?? []).map((span) => <Fragment>{span.text ?? ""}</Fragment>)}</h3>
+				) : block.style === "blockquote" ? (
+					<blockquote>{(block.children ?? []).map((span) => <Fragment>{span.text ?? ""}</Fragment>)}</blockquote>
+				) : (
+					<p>
+						{(block.children ?? []).map((span) => {
+							const marks = span.marks ?? [];
+							const href = safeHref(linkMark(span)?.href);
+							const text = span.text ?? "";
+							return (
+								<Fragment>
+									{href ? (
+										<a href={href}>{text}</a>
+									) : marks.includes("strong") ? (
+										<strong>{text}</strong>
+									) : marks.includes("em") ? (
+										<em>{text}</em>
+									) : marks.includes("code") ? (
+										<code>{text}</code>
+									) : (
+										<Fragment>{text}</Fragment>
+									)}
+								</Fragment>
+							);
+						})}
+					</p>
+				)}
+			</Fragment>
+		);
 	})}
 </div>

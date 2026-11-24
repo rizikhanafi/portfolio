@@ -212,6 +212,47 @@ main {
 	height: auto;
 }
 
+.mp-portable__figure figcaption {
+	margin-top: 0.75rem;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.78rem;
+	line-height: 1.5;
+	text-align: center;
+	color: var(--mp-muted, #6F6F66);
+}
+
+.mp-portable__figure--align-center img {
+	margin-inline: auto;
+}
+
+.mp-portable__figure--align-left img {
+	margin-inline-end: auto;
+}
+
+.mp-portable__figure--align-right img {
+	margin-inline-start: auto;
+}
+
+.mp-single__body .mp-portable__figure--align-wide,
+.mp-single__body .mp-portable__figure--align-full {
+	max-width: none;
+}
+
+.mp-single__body .mp-portable__figure--align-wide {
+	width: min(1100px, calc(100vw - 3rem));
+	margin-inline: calc(50% - min(50vw - 1.5rem, 550px));
+}
+
+.mp-single__body .mp-portable__figure--align-full {
+	width: min(100vw, 1400px);
+	margin-inline: calc(50% - min(50vw, 700px));
+}
+
+.mp-portable__figure--align-wide img,
+.mp-portable__figure--align-full img {
+	width: 100%;
+}
+
 .mp-single__body figure,
 .mp-single__body img {
 	margin: 2rem 0;

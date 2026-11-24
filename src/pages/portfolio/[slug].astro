@@ -1,6 +1,7 @@
 ---
 import { getEmDashEntry, getEmDashCollection, decodeSlug } from 'emdash';
-import { Image, PortableText } from 'emdash/ui';
+import { Image } from 'emdash/ui';
+import SimplePortableText from '../../components/SimplePortableText.astro';
 import Base from '../../layouts/Base.astro';
 
 const slug = decodeSlug(Astro.params.slug);
@@ -40,7 +41,7 @@ const types = project.data.terms?.project_type ?? [];
 			)}
 			{project.data.summary && <p class="mp-single__summary" {...project.edit.summary}>{project.data.summary}</p>}
 			<div class="wp-block-group mp-single__body">
-				<PortableText value={project.data.content} />
+				<SimplePortableText value={project.data.content} />
 			</div>
 			<div class="wp-block-group mp-single__nav">
 				{previous && <a class="mp-single__nav-button" href={`/portfolio/${previous.id}`} rel="prev">← Previous</a>}
