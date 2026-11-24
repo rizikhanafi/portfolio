@@ -221,15 +221,15 @@ main {
 	color: var(--mp-muted, #6F6F66);
 }
 
-.mp-portable__figure--align-center img {
+.mp-single__body .mp-portable__figure--align-center img {
 	margin-inline: auto;
 }
 
-.mp-portable__figure--align-left img {
+.mp-single__body .mp-portable__figure--align-left img {
 	margin-inline-end: auto;
 }
 
-.mp-portable__figure--align-right img {
+.mp-single__body .mp-portable__figure--align-right img {
 	margin-inline-start: auto;
 }
 
