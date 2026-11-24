@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:vercel": "cross-env VERCEL=1 astro build",
     "preview": "astro preview",
     "start": "node ./dist/server/entry.mjs",
     "typecheck": "astro check"
@@ -17,12 +18,16 @@
   "dependencies": {
     "@astrojs/node": "^11.1.5",
     "@astrojs/react": "^7.0.0",
+    "@astrojs/vercel": "^11.0.22",
+    "@aws-sdk/client-s3": "^3.1176.0",
+    "@aws-sdk/s3-request-presigner": "^3.1176.0",
     "astro": "^7.3.2",
     "emdash": "^1.5.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10"
+    "@astrojs/check": "^0.9.10",
+    "cross-env": "^10.1.0"
   }
 }

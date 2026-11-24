@@ -209,7 +209,7 @@
 					"summary": "A minimal portfolio landing page built with WordPress and Elementor.",
 					"featured_image": {
 						"$media": {
-							"file": "media/medium-1.png",
+							"url": "https://s3.us-east-005.backblazeb2.com/onlycode/medium-1.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055406Z&X-Amz-Expires=604800&X-Amz-Signature=5ca26d5d307025b3b1a07bbb67e2787caf5dff0ea8bafa76ed1955390aac5d54&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 							"alt": "Svelted portfolio design"
 						}
 					},
@@ -291,7 +291,7 @@
 							"_key": "s-img",
 							"asset": {
 								"$media": {
-									"file": "media/svelted-detail-1.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/svelted-detail-1.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055407Z&X-Amz-Expires=604800&X-Amz-Signature=1c7c7abd57877b6069c3b4152a0eda7c106e07ece0f615f2f51799ab6170d1c5&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Svelted landing page design"
 								}
 							}
@@ -315,7 +315,7 @@
 					"summary": "A minimalist online store for sports gear, built with WordPress, Elementor and WooCommerce.",
 					"featured_image": {
 						"$media": {
-							"file": "media/medium-2.png",
+							"url": "https://s3.us-east-005.backblazeb2.com/onlycode/medium-2.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055408Z&X-Amz-Expires=604800&X-Amz-Signature=a09f1f36b8657a385a530651df62bba14408e462367ab749f0ca12f77a4844b1&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 							"alt": "Snezh e-commerce website"
 						}
 					},
@@ -409,7 +409,7 @@
 							"_key": "z-img1",
 							"asset": {
 								"$media": {
-									"file": "media/snezh-home.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/snezh-home.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055408Z&X-Amz-Expires=604800&X-Amz-Signature=2e17f8f40093efd2643b84c860f97a2ac1ec3ebdc9ee6c7b4a0523d79baf9cae&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Snezh homepage"
 								}
 							}
@@ -419,7 +419,7 @@
 							"_key": "z-img2",
 							"asset": {
 								"$media": {
-									"file": "media/snezh-checkout.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/snezh-checkout.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055410Z&X-Amz-Expires=604800&X-Amz-Signature=f617f27c0237c0572d2191e1598970ac062cc8f2ea5ccff2093bbf92cd715e56&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Snezh checkout page"
 								}
 							}
@@ -429,7 +429,7 @@
 							"_key": "z-img3",
 							"asset": {
 								"$media": {
-									"file": "media/snezh-product.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/snezh-product.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055410Z&X-Amz-Expires=604800&X-Amz-Signature=f20e6432ca02a6498f5380db6725390f531539cb7da659f4c49fd2d4458609ab&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Snezh product popup"
 								}
 							}
@@ -453,7 +453,7 @@
 					"summary": "A mobile app concept for finding nearby cake shops with ratings, location and opening hours.",
 					"featured_image": {
 						"$media": {
-							"file": "media/medium-3.png",
+							"url": "https://s3.us-east-005.backblazeb2.com/onlycode/medium-3.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055414Z&X-Amz-Expires=604800&X-Amz-Signature=155a50ac428e463ac4548740a4c466c134d8c86a011331261976b3c0c2cd4e3a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 							"alt": "Cakery mobile app interface"
 						}
 					},
@@ -487,7 +487,7 @@
 							"_key": "c-img0",
 							"asset": {
 								"$media": {
-									"file": "media/medium-3.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/medium-3.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055414Z&X-Amz-Expires=604800&X-Amz-Signature=155a50ac428e463ac4548740a4c466c134d8c86a011331261976b3c0c2cd4e3a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Cakery user interface"
 								}
 							}
@@ -557,7 +557,7 @@
 							"_key": "c-img1",
 							"asset": {
 								"$media": {
-									"file": "media/cakery-process.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/cakery-process.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055414Z&X-Amz-Expires=604800&X-Amz-Signature=6c9880ea536159e2d480d5c1900901f2eb75d053d7caf7a5006b38acfb2bb040&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Research, sketch, prototype, UI/UX design"
 								}
 							}
@@ -591,7 +591,7 @@
 							"_key": "c-img2",
 							"asset": {
 								"$media": {
-									"file": "media/cakery-home.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/cakery-home.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055415Z&X-Amz-Expires=604800&X-Amz-Signature=0292abc011dcd6c823fc7a24025ef3f4160f980c8b8fa3984f23ec9464f46908&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Cakery home screen in pink"
 								}
 							}
@@ -613,7 +613,7 @@
 							"_key": "c-img3",
 							"asset": {
 								"$media": {
-									"file": "media/cakery-location.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/cakery-location.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055415Z&X-Amz-Expires=604800&X-Amz-Signature=02155385503667b76054b2999779f530f6cf584bb2cbf9add0f773480108cddb&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Cakery home screen in white and grey"
 								}
 							}
@@ -635,7 +635,7 @@
 							"_key": "c-img4",
 							"asset": {
 								"$media": {
-									"file": "media/cakery-login.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/cakery-login.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055417Z&X-Amz-Expires=604800&X-Amz-Signature=8c29627cb214338858d87229a55ce688dfbf0bef75d055b821a5e63a7fe87042&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Cakery login page"
 								}
 							}
@@ -657,7 +657,7 @@
 							"_key": "c-img5",
 							"asset": {
 								"$media": {
-									"file": "media/cakery-signup.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/cakery-signup.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055417Z&X-Amz-Expires=604800&X-Amz-Signature=9359f5cb00012402812e18e540ac22a36e1faa7f376c9c7342a13822736d859e&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Cakery sign up page"
 								}
 							}
@@ -679,7 +679,7 @@
 							"_key": "c-img6",
 							"asset": {
 								"$media": {
-									"file": "media/cakery-main.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/cakery-main.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055418Z&X-Amz-Expires=604800&X-Amz-Signature=9a2c6373544bf9a6825c17bff9bbfa6a86ff9cf36063dcaad7f7d8d8a794d2da&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Cakery main page"
 								}
 							}
@@ -701,7 +701,7 @@
 							"_key": "c-img7",
 							"asset": {
 								"$media": {
-									"file": "media/cakery-search.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/cakery-search.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055418Z&X-Amz-Expires=604800&X-Amz-Signature=6766e1f4a55a1ddb06b01b098fdd04cc822575090a94a96211e126b6ab17e002&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Cakery search location"
 								}
 							}
@@ -748,7 +748,7 @@
 					"summary": "A website concept for discovering creators in Indonesia across a range of creative professions.",
 					"featured_image": {
 						"$media": {
-							"file": "media/medium-4.png",
+							"url": "https://s3.us-east-005.backblazeb2.com/onlycode/medium-4.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055418Z&X-Amz-Expires=604800&X-Amz-Signature=e999322944c310eed835a72e0607106b9f6dec69184c7bcc99b34b3c427cf8aa&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 							"alt": "IDCreator website design"
 						}
 					},
@@ -782,7 +782,7 @@
 							"_key": "i-img0",
 							"asset": {
 								"$media": {
-									"file": "media/medium-4.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/medium-4.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055418Z&X-Amz-Expires=604800&X-Amz-Signature=e999322944c310eed835a72e0607106b9f6dec69184c7bcc99b34b3c427cf8aa&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "IDCreator homepage design"
 								}
 							}
@@ -864,7 +864,7 @@
 							"_key": "i-img1",
 							"asset": {
 								"$media": {
-									"file": "media/idcreator-overview.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/idcreator-overview.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055419Z&X-Amz-Expires=604800&X-Amz-Signature=013d0df197ed3a056e77e708e318e2f3ea8f1b59d4b526dba9f6758753a5dc45&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "IDCreator homepage wireframe"
 								}
 							}
@@ -910,7 +910,7 @@
 							"_key": "i-img2",
 							"asset": {
 								"$media": {
-									"file": "media/idcreator-process.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/idcreator-process.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055420Z&X-Amz-Expires=604800&X-Amz-Signature=d630da23b673844929a28bd1f93296f6789d35b1af5eeb331a411b9164ff37fd&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Research, sketch, prototype, UI/UX design"
 								}
 							}
@@ -968,7 +968,7 @@
 							"_key": "i-img3",
 							"asset": {
 								"$media": {
-									"file": "media/idcreator-overview.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/idcreator-overview.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055420Z&X-Amz-Expires=604800&X-Amz-Signature=3d4a4f075c12343ce9b7433cfa514f56808cdb989ac87b96b1204fe2e782198d&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Homepage wireframe"
 								}
 							}
@@ -990,7 +990,7 @@
 							"_key": "i-img4",
 							"asset": {
 								"$media": {
-									"file": "media/idcreator-wireframe.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/idcreator-wireframe.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055421Z&X-Amz-Expires=604800&X-Amz-Signature=cad15a7983f26a7b14e100ff826b2c255404ab4c3c15b28dd0982b3fbf47c865&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Product wireframe"
 								}
 							}
@@ -1012,7 +1012,7 @@
 							"_key": "i-img5",
 							"asset": {
 								"$media": {
-									"file": "media/idcreator-design.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/idcreator-design.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055421Z&X-Amz-Expires=604800&X-Amz-Signature=99dfa1d76602349d07795bc788fb2f87d4dc9a64eb1fbb7a457ea4823aaac10c&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Community wireframe"
 								}
 							}
@@ -1034,7 +1034,7 @@
 							"_key": "i-img6",
 							"asset": {
 								"$media": {
-									"file": "media/idcreator-footer-wireframe.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/idcreator-footer-wireframe.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055423Z&X-Amz-Expires=604800&X-Amz-Signature=7bf66d557bc14c2eb8a4f91cc7a97da0684b3111f943f3c45bd606b212117d99&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Footer wireframe"
 								}
 							}
@@ -1092,7 +1092,7 @@
 							"_key": "i-img7",
 							"asset": {
 								"$media": {
-									"file": "media/medium-4.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/medium-4.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055423Z&X-Amz-Expires=604800&X-Amz-Signature=a185232513d5cff3ce3cb078e3d4e7a03aad017864f1710f99c5f005e52da278&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Homepage design"
 								}
 							}
@@ -1114,7 +1114,7 @@
 							"_key": "i-img8",
 							"asset": {
 								"$media": {
-									"file": "media/idcreator-product-design.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/idcreator-product-design.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055424Z&X-Amz-Expires=604800&X-Amz-Signature=7e29d9729c217877bc8ada0463347fa4b3954edd8923047fe4407b6bbd656063&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Product design"
 								}
 							}
@@ -1136,7 +1136,7 @@
 							"_key": "i-img9",
 							"asset": {
 								"$media": {
-									"file": "media/idcreator-community-design.png",
+									"url": "https://s3.us-east-005.backblazeb2.com/onlycode/idcreator-community-design.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055424Z&X-Amz-Expires=604800&X-Amz-Signature=15c868625ff9f6163c5e485b77f816e26faf739e77f04e1d880d9e8f5b53cd83&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 									"alt": "Community design"
 								}
 							}
@@ -1160,7 +1160,7 @@
 					"excerpt": "Meta's lightest Muse model targets the repetitive tool calls and coding subtasks that agents run all day.",
 					"featured_image": {
 						"$media": {
-							"file": "media/post-meta-ember.png",
+							"url": "https://s3.us-east-005.backblazeb2.com/onlycode/post-meta-ember.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055424Z&X-Amz-Expires=604800&X-Amz-Signature=4d330c1e182d88d7e8c92135ece1d9e322534d4c7caa3c6ffed9ea9eb06f8e68&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 							"alt": "Meta Muse Ember announcement"
 						}
 					},
@@ -1254,7 +1254,7 @@
 					"excerpt": "Google's newest frontier model is built for long-horizon coding and scientific work, with a new swarm feature for coordinating agents.",
 					"featured_image": {
 						"$media": {
-							"file": "media/post-gemini-carbon.jpg",
+							"url": "https://s3.us-east-005.backblazeb2.com/onlycode/post-gemini-carbon.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055425Z&X-Amz-Expires=604800&X-Amz-Signature=851e7fc2c41a42ec39013d6357e71733fca49d341d8d7732e9b201d8bf9f6605&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 							"alt": "Gemini 4 Carbon key art"
 						}
 					},
@@ -1348,7 +1348,7 @@
 					"excerpt": "A job posting suggests Apple is working on an agent that can browse, use apps, run commands, and write code.",
 					"featured_image": {
 						"$media": {
-							"file": "media/post-apple-agent.jpg",
+							"url": "https://s3.us-east-005.backblazeb2.com/onlycode/post-apple-agent.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055425Z&X-Amz-Expires=604800&X-Amz-Signature=0e438d4f3b6276b81c8f5375d63835c5d6765a63a22a8425d14ff5f2bfb673cf&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 							"alt": "Apple device and cable"
 						}
 					},
@@ -1442,7 +1442,7 @@
 					"excerpt": "The release candidate removes HTML comment markers and adds experimental out-of-order streaming.",
 					"featured_image": {
 						"$media": {
-							"file": "media/post-qwik2.jpg",
+							"url": "https://s3.us-east-005.backblazeb2.com/onlycode/post-qwik2.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055426Z&X-Amz-Expires=604800&X-Amz-Signature=eb46c8f38c67e3d8bb7d738c6f633734027b40748c82403de96ad7b4ce1ef7eb&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 							"alt": "Qwik 2.0 release candidate"
 						}
 					},
@@ -1536,7 +1536,7 @@
 					"excerpt": "AI-first workflows, meta-frameworks, typed backends, and calmer CSS are changing how teams build for the web.",
 					"featured_image": {
 						"$media": {
-							"file": "media/post-webdev2026.jpg",
+							"url": "https://s3.us-east-005.backblazeb2.com/onlycode/post-webdev2026.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055427Z&X-Amz-Expires=604800&X-Amz-Signature=51df3351aae4942c83fed3e71ed0668c31ff2feaf744b5f65447b373f8721b97&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 							"alt": "Code on a screen"
 						}
 					},
@@ -1630,7 +1630,7 @@
 					"excerpt": "The strongest dashboard patterns help people notice change, understand why it matters, and act safely.",
 					"featured_image": {
 						"$media": {
-							"file": "media/post-dashboard-trends.png",
+							"url": "https://s3.us-east-005.backblazeb2.com/onlycode/post-dashboard-trends.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055427Z&X-Amz-Expires=604800&X-Amz-Signature=0be5b68426d904741f5917ec1c1ac43f4432e799b9bc9b5f3661c7b25caac0b2&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 							"alt": "Dashboard UI trends"
 						}
 					},
@@ -1724,7 +1724,7 @@
 					"excerpt": "Accessibility, checkable AI, role-based views, and cross-platform consistency lead the 2026 list.",
 					"featured_image": {
 						"$media": {
-							"file": "media/post-uiux-trends.avif",
+							"url": "https://s3.us-east-005.backblazeb2.com/onlycode/post-uiux-trends.avif?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=005e2093a261e100000000001%2F20261124%2Fus-east-005%2Fs3%2Faws4_request&X-Amz-Date=20261124T055428Z&X-Amz-Expires=604800&X-Amz-Signature=faeb3d61588d669d5df1c929dfaa987df36ae8aac0e61ad5701ee825092a129a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
 							"alt": "UI/UX design trends"
 						}
 					},
