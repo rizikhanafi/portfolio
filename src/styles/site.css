@@ -48,6 +48,14 @@ video {
 	text-align: center;
 }
 
+.has-text-align-right {
+	text-align: right;
+}
+
+.has-text-align-justify {
+	text-align: justify;
+}
+
 main {
 	min-height: 50vh;
 }

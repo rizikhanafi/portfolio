@@ -14,6 +14,7 @@ interface Span {
 interface Block {
 	_type: string;
 	style?: string;
+	textAlign?: string;
 	_key?: string;
 	children?: Span[];
 	asset?: { url?: string; _ref?: string };
@@ -45,6 +46,15 @@ function linkMark(span: Span): Mark | undefined {
 		(mark): mark is Mark => typeof mark === "object" && mark?._type === "link",
 	);
 }
+
+function textAlignClass(value: string | undefined): string | undefined {
+	const classes: Record<string, string> = {
+		center: "has-text-align-center",
+		right: "has-text-align-right",
+		justify: "has-text-align-justify",
+	};
+	return value && Object.hasOwn(classes, value) ? classes[value] : undefined;
+}
 ---
 
 <div class="mp-portable">
@@ -74,16 +84,17 @@ function linkMark(span: Span): Mark | undefined {
 			);
 		}
 		if (block._type !== "block") return null;
+		const alignClass = textAlignClass(block.textAlign);
 		return (
 			<Fragment>
 				{block.style === "h2" ? (
-					<h2>{(block.children ?? []).map((span) => <Fragment>{span.text ?? ""}</Fragment>)}</h2>
+					<h2 class={alignClass}>{(block.children ?? []).map((span) => <Fragment>{span.text ?? ""}</Fragment>)}</h2>
 				) : block.style === "h3" ? (
-					<h3>{(block.children ?? []).map((span) => <Fragment>{span.text ?? ""}</Fragment>)}</h3>
+					<h3 class={alignClass}>{(block.children ?? []).map((span) => <Fragment>{span.text ?? ""}</Fragment>)}</h3>
 				) : block.style === "blockquote" ? (
-					<blockquote>{(block.children ?? []).map((span) => <Fragment>{span.text ?? ""}</Fragment>)}</blockquote>
+					<blockquote class={alignClass}>{(block.children ?? []).map((span) => <Fragment>{span.text ?? ""}</Fragment>)}</blockquote>
 				) : (
-					<p>
+					<p class={alignClass}>
 						{(block.children ?? []).map((span) => {
 							const marks = span.marks ?? [];
 							const href = safeHref(linkMark(span)?.href);
