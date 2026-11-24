@@ -23,7 +23,12 @@
     "@aws-sdk/s3-request-presigner": "^3.1176.0",
     "@upstash/redis": "^1.41.0",
     "astro": "^7.3.2",
+    "deepmerge": "^4.3.1",
     "emdash": "^1.5.0",
+    "escape-string-regexp": "^4.0.0",
+    "is-plain-object": "^5.1.0",
+    "parse-srcset": "^1.0.2",
+    "postcss": "^8.5.33",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },

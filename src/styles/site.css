@@ -202,6 +202,16 @@ main {
 	color: var(--mp-accent);
 }
 
+.mp-portable__figure {
+	margin: 2rem 0;
+}
+
+.mp-portable__figure img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
 .mp-single__body figure,
 .mp-single__body img {
 	margin: 2rem 0;

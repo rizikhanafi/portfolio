@@ -1,0 +1,45 @@
+---
+interface Span {
+	text?: string;
+	_type?: string;
+	marks?: string[];
+}
+
+interface Block {
+	_type: string;
+	style?: string;
+	_key?: string;
+	children?: Span[];
+	asset?: { url?: string };
+	alt?: string;
+}
+
+interface Props {
+	value: Block[] | undefined | null;
+}
+
+const { value } = Astro.props;
+const blocks: Block[] = Array.isArray(value) ? value : [];
+
+function text(node: Block): string {
+	return (node.children ?? []).map((child) => child.text ?? "").join("");
+}
+---
+
+<div class="mp-portable">
+	{blocks.map((block) => {
+		if (block._type === "image" && block.asset?.url) {
+			return (
+				<figure class="mp-portable__figure">
+					<img src={block.asset.url} alt={block.alt ?? ""} loading="lazy" />
+				</figure>
+			);
+		}
+		if (block._type !== "block") return null;
+		const content = text(block);
+		if (block.style === "h2") return <h2>{content}</h2>;
+		if (block.style === "h3") return <h3>{content}</h3>;
+		if (block.style === "blockquote") return <blockquote>{content}</blockquote>;
+		return <p>{content}</p>;
+	})}
+</div>
