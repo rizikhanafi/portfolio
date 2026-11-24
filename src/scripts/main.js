@@ -209,11 +209,7 @@
 			setMenu( false );
 		}
 	};
-	if ( desktopQuery.addEventListener ) {
-		desktopQuery.addEventListener( 'change', onDesktopChange );
-	} else {
-		desktopQuery.addListener( onDesktopChange );
-	}
+	desktopQuery.addEventListener( 'change', onDesktopChange );
 
 	// Subtle background once scrolled, and slide away while scrolling down.
 	var lastY = window.scrollY || window.pageYOffset;
@@ -530,19 +526,36 @@
 		document.documentElement.classList.toggle( 'mp-media-active', index >= 0 );
 	}
 
-	// Hover / focus swaps the background. Leaving the header restores the first.
+	// Hover swaps the background on pointer devices. On touch devices the first
+	// tap reveals the image and the second tap follows the link.
+	var canHover = window.matchMedia( '(hover: hover) and (pointer: fine)' ).matches;
+	var primedIndex = -1;
+
 	heroLinks.forEach( function ( link, index ) {
-		link.addEventListener( 'mouseenter', function () {
-			setActive( index );
-		} );
-		link.addEventListener( 'focus', function () {
-			setActive( index );
+		if ( canHover ) {
+			link.addEventListener( 'mouseenter', function () {
+				setActive( index );
+			} );
+			link.addEventListener( 'focus', function () {
+				setActive( index );
+			} );
+		}
+
+		link.addEventListener( 'click', function ( event ) {
+			if ( ! canHover && primedIndex !== index ) {
+				event.preventDefault();
+				primedIndex = index;
+				setActive( index );
+				link.classList.add( 'is-primed' );
+			}
 		} );
 	} );
 
-	header.addEventListener( 'mouseleave', function () {
-		setActive( -1 );
-	} );
+	if ( canHover ) {
+		header.addEventListener( 'mouseleave', function () {
+			setActive( -1 );
+		} );
+	}
 
 	setActive( -1, true );
 
