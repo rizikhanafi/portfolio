@@ -1,7 +1,6 @@
 ---
 import { getEmDashEntry, getEmDashCollection, decodeSlug } from 'emdash';
-import { Image } from 'emdash/ui';
-import SimplePortableText from '../../components/SimplePortableText.astro';
+import { Image, PortableText } from 'emdash/ui';
 import Base from '../../layouts/Base.astro';
 
 const slug = decodeSlug(Astro.params.slug);
@@ -47,7 +46,7 @@ const date = post.data.publishedAt
 				</figure>
 			)}
 			<div class="wp-block-group mp-single__body">
-				<SimplePortableText value={post.data.content} />
+				<PortableText value={post.data.content} />
 			</div>
 			<div class="wp-block-group mp-single__nav">
 				{previous && <a class="mp-single__nav-button" href={`/posts/${previous.id}`} rel="prev">← Previous</a>}

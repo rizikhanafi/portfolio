@@ -1,6 +1,6 @@
 ---
 import { getEmDashEntry } from 'emdash';
-import SimplePortableText from '../components/SimplePortableText.astro';
+import { PortableText } from 'emdash/ui';
 import Base from '../layouts/Base.astro';
 
 const { entry: about } = await getEmDashEntry('pages', 'about');
@@ -23,7 +23,7 @@ const { entry: about } = await getEmDashEntry('pages', 'about');
 		<div class="wp-block-group mp-about__body">
 			{about?.data.content && (
 				<div class="mp-about__content">
-					<SimplePortableText value={about.data.content} />
+					<PortableText value={about.data.content} />
 				</div>
 			)}
 			<h2 class="wp-block-heading mp-about__heading">Find us</h2>
