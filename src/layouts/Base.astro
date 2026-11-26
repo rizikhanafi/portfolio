@@ -43,7 +43,7 @@ if (Astro.cache?.enabled) {
 	Astro.cache.set(menuResult.cacheHint);
 }
 
-const siteTitle = settingsResult.data?.title ?? 'Portfolio';
+const siteTitle = settingsResult.data?.title ?? 'onlycode';
 const siteTagline = settingsResult.data?.tagline ?? '';
 const fullTitle =
 	title === siteTitle || title.endsWith(` — ${siteTitle}`)

@@ -11,7 +11,7 @@ const { entries: projects, cacheHint } = await getEmDashCollection('projects', {
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<Base title="Portfolio">
+<Base title="onlycode">
 	<main class="wp-block-group mp-main">
 		<Hero />
 
@@ -55,7 +55,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 		<section class="wp-block-group alignfull mp-home-about" aria-label="About the studio">
 			<div class="mp-home-about__inner">
-				<a class="mp-home-about__arrow" href="/about" aria-label="Go to About page">
+				<a class="mp-home-about__arrow" href="https://www.threads.net/@onlycode__" target="_blank" rel="noopener noreferrer" aria-label="Message us on Threads">
 					<span class="mp-home-about__arrow-label">Tell us your project</span>
 					<span class="mp-home-about__arrow-icon" aria-hidden="true">↗</span>
 				</a>
