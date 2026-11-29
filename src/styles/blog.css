@@ -187,7 +187,7 @@
 }
 
 .mp-blog-card__more::after {
-	content: '↗';
+	content: '→';
 	transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
