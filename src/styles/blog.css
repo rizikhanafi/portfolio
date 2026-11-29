@@ -198,7 +198,7 @@
 
 .mp-blog-card__more:hover::after,
 .mp-blog-card__more:focus-visible::after {
-	transform: translate(3px, -3px);
+	transform: translateX(5px);
 }
 
 /* Pagination --------------------------------------------------------------- */
