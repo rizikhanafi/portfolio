@@ -1,6 +1,7 @@
 ---
 interface Mark {
 	_type?: string;
+	_key?: string;
 	href?: string;
 	blank?: boolean;
 }
@@ -17,6 +18,7 @@ interface Block {
 	textAlign?: string;
 	_key?: string;
 	children?: Span[];
+	markDefs?: Mark[];
 	asset?: { url?: string; _ref?: string };
 	alt?: string;
 	caption?: string;
@@ -41,10 +43,22 @@ function safeHref(href: string | undefined): string | undefined {
 	return href && /^(https?:\/\/|\/|#|mailto:)/i.test(href) ? href : undefined;
 }
 
-function linkMark(span: Span): Mark | undefined {
-	return (span.marks ?? []).find(
-		(mark): mark is Mark => typeof mark === "object" && mark?._type === "link",
-	);
+function linkForSpan(block: Block, span: Span): { href?: string; blank?: boolean } {
+	const defs = block.markDefs ?? [];
+	for (const mark of span.marks ?? []) {
+		if (typeof mark === "object" && mark?._type === "link") {
+			const href = safeHref(mark.href);
+			if (href) return { href, blank: mark.blank === true && !href.startsWith("#") };
+		}
+		if (typeof mark === "string") {
+			const def = defs.find((item) => item._key === mark && item._type === "link");
+			if (def) {
+				const href = safeHref(def.href);
+				if (href) return { href, blank: def.blank === true && !href.startsWith("#") };
+			}
+		}
+	}
+	return {};
 }
 
 function textAlignClass(value: string | undefined): string | undefined {
@@ -85,37 +99,43 @@ function textAlignClass(value: string | undefined): string | undefined {
 		}
 		if (block._type !== "block") return null;
 		const alignClass = textAlignClass(block.textAlign);
+		const renderSpans = () =>
+			(block.children ?? []).map((span) => {
+				const link = linkForSpan(block, span);
+				const marks = span.marks ?? [];
+				const text = span.text ?? "";
+				return (
+					<Fragment>
+						{link.href ? (
+							<a
+								href={link.href}
+								target={link.blank ? "_blank" : undefined}
+								rel={link.blank ? "noopener noreferrer" : undefined}
+							>
+								{text}
+							</a>
+						) : marks.includes("strong") ? (
+							<strong>{text}</strong>
+						) : marks.includes("em") ? (
+							<em>{text}</em>
+						) : marks.includes("code") ? (
+							<code>{text}</code>
+						) : (
+							<Fragment>{text}</Fragment>
+						)}
+					</Fragment>
+				);
+			});
 		return (
 			<Fragment>
 				{block.style === "h2" ? (
-					<h2 class={alignClass}>{(block.children ?? []).map((span) => <Fragment>{span.text ?? ""}</Fragment>)}</h2>
+					<h2 class={alignClass}>{renderSpans()}</h2>
 				) : block.style === "h3" ? (
-					<h3 class={alignClass}>{(block.children ?? []).map((span) => <Fragment>{span.text ?? ""}</Fragment>)}</h3>
+					<h3 class={alignClass}>{renderSpans()}</h3>
 				) : block.style === "blockquote" ? (
-					<blockquote class={alignClass}>{(block.children ?? []).map((span) => <Fragment>{span.text ?? ""}</Fragment>)}</blockquote>
+					<blockquote class={alignClass}>{renderSpans()}</blockquote>
 				) : (
-					<p class={alignClass}>
-						{(block.children ?? []).map((span) => {
-							const marks = span.marks ?? [];
-							const href = safeHref(linkMark(span)?.href);
-							const text = span.text ?? "";
-							return (
-								<Fragment>
-									{href ? (
-										<a href={href}>{text}</a>
-									) : marks.includes("strong") ? (
-										<strong>{text}</strong>
-									) : marks.includes("em") ? (
-										<em>{text}</em>
-									) : marks.includes("code") ? (
-										<code>{text}</code>
-									) : (
-										<Fragment>{text}</Fragment>
-									)}
-								</Fragment>
-							);
-						})}
-					</p>
+					<p class={alignClass}>{renderSpans()}</p>
 				)}
 			</Fragment>
 		);
