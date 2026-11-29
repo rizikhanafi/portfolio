@@ -48,7 +48,7 @@ const siteTagline = settingsResult.data?.tagline ?? '';
 const fullTitle =
 	title === siteTitle || title.endsWith(` - ${siteTitle}`)
 		? title
-		: `${title} — ${siteTitle}`;
+		: `${title} - ${siteTitle}`;
 const pageDescription = description ?? siteTagline;
 const menu = menuResult.data?.items?.map((item: any) => ({
 	label: item.label,
