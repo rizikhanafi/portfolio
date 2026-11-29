@@ -46,7 +46,7 @@ if (Astro.cache?.enabled) {
 const siteTitle = settingsResult.data?.title ?? 'onlycode';
 const siteTagline = settingsResult.data?.tagline ?? '';
 const fullTitle =
-	title === siteTitle || title.endsWith(` — ${siteTitle}`)
+	title === siteTitle || title.endsWith(` - ${siteTitle}`)
 		? title
 		: `${title} — ${siteTitle}`;
 const pageDescription = description ?? siteTagline;
