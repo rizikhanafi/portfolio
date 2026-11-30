@@ -4,8 +4,7 @@
   "private": true,
   "type": "module",
   "emdash": {
-    "label": "Starter",
-    "seed": "seed/seed.json"
+    "label": "Starter"
   },
   "scripts": {
     "dev": "astro dev",
