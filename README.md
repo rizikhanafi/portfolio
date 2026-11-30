@@ -6,7 +6,7 @@ A general-purpose starting point for building sites with [EmDash](https://github
 
 - Posts with category and tag archives
 - Static pages via slug routing
-- Seed data with demo content
+- No bundled seed — create one if you want dummy content
 - Minimal layout and styling
 
 ## Pages
@@ -35,7 +35,30 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:4321/_emdash/admin and complete the setup wizard. EmDash runs database migrations and applies the starter seed during setup. The site is available at http://localhost:4321.
+Open http://localhost:4321/_emdash/admin and complete the setup wizard. EmDash runs database migrations during setup. The site is available at http://localhost:4321.
+
+## Using Dummy Content
+
+This repo does not ship a seed file, so a fresh setup starts with an empty database. If you want demo content, create a seed before completing setup:
+
+```bash
+# From a running site, export its schema ...
+npx emdash export-seed > seed/seed.json
+
+# ... or export the schema together with all existing content
+npx emdash export-seed --with-content=all > seed/seed.json
+```
+
+EmDash looks for a seed in this order: `.emdash/seed.json`, `package.json#emdash.seed`, then `seed/seed.json`. If you write `seed/seed.json`, add the path to `package.json`:
+
+```json
+"emdash": {
+  "label": "Starter",
+  "seed": "seed/seed.json"
+}
+```
+
+A seed is applied only when the database is empty and setup has not been completed. It never overwrites existing content.
 
 ## Want Cloudflare Instead?
 
